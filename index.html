@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>For Itisha</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            text-align: center;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        .section {
+            padding: 60px 20px;
+        }
+
+        h1 {
+            font-size: 40px;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        p {
+            max-width: 700px;
+            margin: auto;
+            font-size: 19px;
+            line-height: 1.6;
+            background: rgba(255,255,255,0.2);
+            padding: 25px;
+            border-radius: 15px;
+        }
+
+        .card-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background: white;
+            color: #ff5e78;
+            padding: 20px;
+            width: 230px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            font-size: 18px;
+        }
+
+        button {
+            margin-top: 25px;
+            padding: 14px 28px;
+            font-size: 18px;
+            border: none;
+            border-radius: 25px;
+            background: white;
+            color: #ff5e78;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+        }
+
+        #secret, #coffeeMessage {
+            display: none;
+            margin-top: 20px;
+        }
+
+        .shayari {
+            font-size: 22px;
+            line-height: 1.8;
+            background: rgba(255,255,255,0.2);
+            padding: 25px;
+            border-radius: 15px;
+            max-width: 600px;
+            margin: auto;
+        }
+
+        /* Floating hearts */
+        .heart {
+            position: fixed;
+            bottom: -10px;
+            font-size: 20px;
+            animation: floatUp 6s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-100vh); }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Welcome Section -->
+<div class="section">
+    <h1>Hi Itisha 🙂</h1>
+    <p>This little webpage is just a small effort to bring a smile to your day.</p>
+</div>
+
+<!-- Personal Message -->
+<div class="section">
+    <h2>A Little Note For You</h2>
+    <p>
+        Hi Itisha,<br><br>
+        You might not know this, but seeing you at the office adds a little extra positivity to my day.<br><br>
+        Your presence brings a calm and pleasant energy to the workplace, and it genuinely makes the day feel better.<br><br>
+        I just wanted to share this small appreciation.
+    </p>
+</div>
+
+<!-- Things I Like -->
+<div class="section">
+    <h2>Things I Like About You</h2>
+    <div class="card-container">
+        <div class="card">Your Positive Energy</div>
+        <div class="card">The Way Your Glasses Suit You</div>
+        <div class="card">Your Warm Smile</div>
+        <div class="card">A Perfect Blend of Beauty and Intelligence</div>
+        <div class="card">Your Calm and Confident Presence</div>
+    </div>
+</div>
+
+<!-- Coffee Invite -->
+<div class="section">
+    <h2>A Small Question ☕</h2>
+    <p style="background:none;">
+        I was wondering… would you like to go for a coffee sometime?<br>
+        No pressure — just a friendly break outside work.
+    </p>
+
+    <button onclick="showCoffee()">Yes, that sounds nice 🙂</button>
+
+    <div id="coffeeMessage" style="font-size:22px;">
+        That would make my day! Looking forward to it ☕
+    </div>
+</div>
+
+<!-- Knock Knock Surprise -->
+<div class="section">
+    <button onclick="showSecret()">Click for a Small Surprise</button>
+
+    <div id="secret">
+        <h2>A Small Fun Surprise</h2>
+        <div class="shayari">
+            Knock knock!<br>
+            Who’s there?<br>
+            Good vibes.<br>
+            Good vibes who?<br><br>
+            The good vibes that make the workplace feel brighter whenever you're around 🙂
+        </div>
+    </div>
+</div>
+
+<script>
+function showSecret() {
+    document.getElementById("secret").style.display = "block";
+}
+
+function showCoffee() {
+    document.getElementById("coffeeMessage").style.display = "block";
+}
+
+// Floating hearts animation
+setInterval(() => {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 20) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}, 500);
+</script>
+
+</body>
+</html>
